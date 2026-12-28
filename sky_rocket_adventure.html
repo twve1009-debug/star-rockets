@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10264a">
+<title>مغامرة النجوم - الإصدار الكبير</title>
+<style>
+:root{--gold:#ffd45a;--blue:#4db8ff;--glass:rgba(7,19,43,.82)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:#fff;background:linear-gradient(#163c70,#101a39);overscroll-behavior:none}
+body{text-align:center;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);touch-action:pan-y}
+h1{font-size:clamp(25px,5vw,42px);margin:10px 0 2px;text-shadow:0 3px 12px #0009}
+.subtitle{margin:2px 0 10px;color:#dcecff;font-size:clamp(12px,2.5vw,16px)}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto 4px}
+.brand h1{direction:ltr;letter-spacing:2px;font-weight:1000;font-size:clamp(27px,6vw,46px);margin:0;color:#fff;text-shadow:0 3px 0 #23518b,0 6px 14px #0009}
+.brand-logo{position:relative;width:76px;height:76px;flex:0 0 76px;border-radius:24px;border:3px solid #fff;background:radial-gradient(circle at 35% 25%,#8ce3ff,#2865bd 65%,#152d69);box-shadow:inset 0 3px 8px #fff9,0 6px 14px #0007;display:grid;place-items:center;transform:rotate(-7deg)}
+.logo-rocket{font-size:43px;filter:drop-shadow(0 3px 2px #15213d)}
+.logo-star{position:absolute;top:0;right:1px;font-size:21px}.logo-flame{position:absolute;bottom:0;left:0;font-size:20px}
+.hud{width:min(100%,850px);margin:8px auto;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.stat{min-width:100px;padding:8px 12px;border:1px solid #ffffff38;border-radius:14px;background:linear-gradient(145deg,#ffffff24,#ffffff0b);box-shadow:inset 0 1px #ffffff30,0 4px 12px #0003;font-weight:800}
+.stat b{color:var(--gold);font-variant-numeric:tabular-nums}
+.stage{position:relative;width:min(100%,850px);margin:0 auto}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:68vh;border:3px solid #a9d8ff;border-radius:22px;background:#78bce9;box-shadow:0 14px 38px #0008,inset 0 0 25px #fff3;touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;pointer-events:none}
+.card{pointer-events:auto;width:min(100%,560px);max-height:95%;overflow:auto;background:linear-gradient(150deg,rgba(15,39,76,.96),rgba(5,14,34,.96));border:1px solid #a9d8ff66;border-radius:22px;padding:clamp(14px,3vw,24px);box-shadow:0 18px 50px #0009}
+.card h2{margin:2px 0 8px;font-size:clamp(22px,4vw,30px)}
+.card p{color:#d5e6ff;margin:5px 0 12px}
+.preview{font-size:clamp(45px,10vw,75px);filter:drop-shadow(0 7px 8px #0008)}
+.btnrow{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}
+button{position:relative;z-index:5;pointer-events:auto;-webkit-tap-highlight-color:transparent;font:800 clamp(14px,2.8vw,18px) system-ui,Arial;color:white;border:1px solid #ffffff70;border-radius:14px;padding:11px 16px;min-height:46px;cursor:pointer;background:linear-gradient(#5dbdff,#1767b5);box-shadow:inset 0 2px #ffffff66,0 5px 0 #0b3b70,0 8px 15px #0005;text-shadow:0 1px 2px #0007;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:inset 0 2px #ffffff44,0 2px 0 #0b3b70}
+button:disabled{opacity:.48;filter:grayscale(.7);cursor:not-allowed}
+.gold{background:linear-gradient(#ffe78a,#c88716);color:#402700;box-shadow:inset 0 2px #fff9,0 5px 0 #80500a,0 8px 15px #0005;text-shadow:none}
+.green{background:linear-gradient(#7be8a3,#16874d);box-shadow:inset 0 2px #fff9,0 5px 0 #07512c,0 8px 15px #0005}
+.red{background:linear-gradient(#ff8c86,#bd2d39);box-shadow:inset 0 2px #fff9,0 5px 0 #711923,0 8px 15px #0005}
+.dark{background:linear-gradient(#66758e,#26364f);box-shadow:inset 0 2px #fff5,0 5px 0 #172238,0 8px 15px #0005}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:9px;margin:12px 0}
+.tile{padding:11px 8px;border:1px solid #ffffff30;border-radius:15px;background:linear-gradient(145deg,#ffffff1b,#ffffff08);min-width:0}
+.tile .icon{font-size:35px}.tile strong{display:block;margin:3px 0}.tile small{display:block;color:#c4d8f5;line-height:1.45;min-height:38px}
+.tile button{width:100%;margin-top:7px;padding:8px 5px;min-height:40px}
+.list{max-height:42vh;overflow:auto;padding:2px}
+.controls{display:grid;grid-template-columns:minmax(70px,1fr) minmax(110px,auto) minmax(70px,1fr);align-items:center;gap:clamp(18px,7vw,90px);margin:14px auto;width:min(100%,850px);padding:0 4px}
+.pad{display:contents}
+#leftBtn{grid-column:1;justify-self:start;touch-action:none}
+#pauseBtn{grid-column:2;justify-self:center;min-width:120px}
+#rightBtn{grid-column:3;justify-self:end;touch-action:none}
+#turboBtn{grid-column:2;justify-self:center;min-width:170px}
+#gameControls{grid-template-rows:auto auto}
+#gameControls #turboBtn{grid-row:2}
+#gameControls #leftBtn{grid-row:1}
+#gameControls #pauseBtn{grid-row:1}
+#gameControls #rightBtn{grid-row:1}
+.pad{display:contents}
+.pad button{width:clamp(60px,13vw,86px);height:clamp(56px,12vw,76px);font-size:clamp(22px,4vw,32px);border-radius:18px;background:linear-gradient(#e5f5ff,#4383bb);color:#102d50;text-shadow:none;box-shadow:inset 0 3px #fff,0 6px 0 #1b456c,0 9px 18px #0006}
+#message{min-height:28px;color:#ffe58c;font-weight:800;margin:5px auto;max-width:850px}
+.hidden{display:none!important}.hint{font-size:12px;color:#bed2ee}
+@media(min-width:900px){canvas{max-height:70vh}.card{padding:24px}}
+@media(max-width:420px){.controls{gap:clamp(14px,5vw,26px)}.pad button{width:58px;height:58px}.controls #pauseBtn{min-width:104px;padding:9px 10px}.controls #turboBtn{min-width:155px}.brand-logo{width:62px;height:62px;flex-basis:62px;border-radius:19px}.logo-rocket{font-size:35px}}
+</style>
+</head>
+<body>
+<header class="brand">
+ <div class="brand-logo" aria-label="شعار صاروخ كرتوني"><span class="logo-star">⭐</span><span class="logo-rocket">🚀</span><span class="logo-flame">🔥</span></div>
+ <div><h1>STAR ROCKETS</h1><div class="subtitle">☁️ حلّق بين الغيوم واجمع العملات وافتح أسطول الصواريخ!</div></div>
+</header>
+<div class="hud">
+ <div class="stat">🪙 العملات <b id="coins">0</b></div>
+ <div class="stat">⭐ النجوم <b id="score">0</b></div>
+ <div class="stat">❤️ الأرواح <b id="lives">3</b></div>
+ <div class="stat">🏆 المستوى <b id="level">1</b></div>
+ <div class="stat">🚀 الصاروخ <b id="rocketName">الأساسي</b></div>
+</div>
+<div class="stage">
+ <canvas id="game" width="800" height="1000" aria-label="لعبة مغامرة النجوم"></canvas>
+ <div class="overlay" id="overlay">
+  <section class="card" id="home">
+   <div class="preview" id="homeRocket">🚀</div>
+   <h2>ابدأ رحلتك الفضائية</h2>
+   <p>تحديات يومية داخل اللعبة، أوضاع لعب متنوعة، وأكثر من 100 تصميم صاروخ!</p>
+   <div class="btnrow"><button class="gold" id="startBtn">▶ ابدأ اللعب</button><button id="shopBtn">🛒 متجر الصواريخ</button></div>
+   <div class="btnrow"><button class="green" id="modesBtn">🎮 أوضاع اللعب</button><button class="dark" id="challengeBtn">🏅 التحديات</button></div>
+   <div class="hint">تُحفظ العملات والصواريخ على هذا الجهاز.</div>
+  </section>
+  <section class="card hidden" id="shopPanel">
+   <h2>🛒 متجر أسطول الصواريخ</h2><p>رصيدك: 🪙 <b id="shopCoins">0</b> — اختر صاروخك أو اشترِ واحداً جديداً.</p>
+   <div class="hint">هناك 120 تصميماً. السعر يرتفع مع كل عملية شراء جديدة.</div>
+   <div class="list"><div class="grid" id="rocketGrid"></div></div>
+   <div class="btnrow"><button class="dark" id="shopBack">رجوع</button></div>
+  </section>
+  <section class="card hidden" id="modePanel">
+   <h2>🎮 اختر وضع اللعب</h2><div class="grid">
+    <div class="tile"><div class="icon">🌤️</div><strong>المغامرة</strong><small>اجمع النجوم وتقدم بالمستويات.</small><button data-mode="adventure">اختيار</button></div>
+    <div class="tile"><div class="icon">♾️</div><strong>البقاء</strong><small>حاول الصمود لأطول وقت ممكن.</small><button data-mode="survival">اختيار</button></div>
+    <div class="tile"><div class="icon">⏱️</div><strong>سباق الدقيقة</strong><small>اجمع أكبر عدد خلال 60 ثانية.</small><button data-mode="time">اختيار</button></div>
+   </div><div class="btnrow"><button class="dark" id="modeBack">رجوع</button></div>
+  </section>
+  <section class="card hidden" id="challengePanel">
+   <h2>🏅 تحديات الرحلة</h2><div id="challengeList"></div>
+   <div class="btnrow"><button class="dark" id="challengeBack">رجوع</button></div>
+  </section>
+  <section class="card hidden" id="resultPanel">
+   <div class="preview">🏁</div><h2 id="resultTitle">انتهت الجولة</h2><p id="resultText"></p>
+   <div class="btnrow"><button class="gold" id="againBtn">العب مرة أخرى</button><button id="resultShop">المتجر</button><button class="dark" id="resultHome">الرئيسية</button></div>
+  </section>
+ </div>
+</div>
+<div class="controls hidden" id="gameControls">
+ <div class="pad"><button id="leftBtn" aria-label="تحرك يسار">◀</button><button id="rightBtn" aria-label="تحرك يمين">▶</button></div>
+ <button class="red" id="pauseBtn">Ⅱ إيقاف</button>
+ <button class="gold" id="turboBtn">⚡ تيربو (مرة واحدة)</button>
+</div>
+<div id="message">اختر وضع اللعب وابدأ المغامرة.</div>
+<div class="hint">على الهاتف: استخدم أزرار الحركة. على الكمبيوتر: الأسهم أو A و D.</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
+const defaultSave={coins:0,owned:[0],equipped:0,purchases:0,challenge:{stars:0,rocks:0,runs:0}};
+let save;try{save=JSON.parse(localStorage.getItem('skyRocketSave')||'null')}catch(e){save=null}
+save={...defaultSave,...(save||{})};save.owned=Array.isArray(save.owned)?save.owned:[0];save.challenge={...defaultSave.challenge,...(save.challenge||{})};
+const designs=[
+ ['الانطلاق','🚀'],['الأسود الليلي','🚀'],['اللهب الأحمر','🚀'],['الذهب الملكي','🚀'],['الزمرد','🚀'],['الجليدي','🚀'],['النيون','🚀'],['الشهاب','🚀'],['الصقر','🚀'],['المجرة','🚀'],['البرق','🚀'],['الظل','🚀']
+];
+const palettes=['#e9f5ff','#171923','#db3445','#e6ad25','#20b879','#68d9ff','#a85cff','#fa713d','#9bb5d2','#6d56d9','#f4e75a','#525b7d'];
+const names=['الانطلاق','الأسود الليلي','اللهب الأحمر','الذهب الملكي','الزمرد','الجليدي','النيون','الشهاب','الصقر','المجرة','البرق','الظل'];
+function rocketName(i){return names[i%names.length]+' '+(Math.floor(i/names.length)+1)}
+function iconFor(i){return i%12===0?'🚀':i%12===1?'🖤🚀':i%12===2?'🔥🚀':i%12===3?'👑🚀':i%12===4?'💚🚀':i%12===5?'❄️🚀':i%12===6?'💜🚀':i%12===7?'☄️🚀':i%12===8?'🦅🚀':i%12===9?'🌌🚀':i%12===10?'⚡🚀':'🌑🚀'}
+function price(i){return i===0?0:Math.round(50+save.purchases*18+(i-1)*7)}
+function persist(){localStorage.setItem('skyRocketSave',JSON.stringify(save))}
+let score=0,lives=3,level=1,frame=0,objects=[],clouds=[],active=false,paused=false,keys={},playerX=400,mode='adventure',timeLeft=60,turboAvailable=false,turboTicks=0,spawnAt=0,lastTime=0;
+function ui(){$('coins').textContent=save.coins;$('score').textContent=score;$('lives').textContent='❤️'.repeat(Math.max(0,lives));$('level').textContent=level;$('rocketName').textContent=rocketName(save.equipped);$('homeRocket').textContent=iconFor(save.equipped);$('shopCoins').textContent=save.coins}
+function showPanel(id){['home','shopPanel','modePanel','challengePanel','resultPanel'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('overlay').classList.remove('hidden');$('gameControls').classList.add('hidden')}
+function hideOverlay(){$('overlay').classList.add('hidden');$('gameControls').classList.remove('hidden')}
+function renderShop(){ui();let grid=$('rocketGrid');grid.innerHTML='';for(let i=0;i<120;i++){let owned=save.owned.includes(i),cost=price(i),tile=document.createElement('div');tile.className='tile';let icon=document.createElement('div');icon.className='icon';icon.textContent=iconFor(i);let title=document.createElement('strong');title.textContent=rocketName(i);let desc=document.createElement('small');desc.textContent=owned?(save.equipped===i?'الصاروخ المستخدم حالياً':'مملوك لك'):'سرعة '+(5+Math.floor(i/12)*.15).toFixed(1)+' — '+cost+' عملة';let btn=document.createElement('button');btn.textContent=owned?(save.equipped===i?'محدد ✓':'اختيار'):'شراء 🪙 '+cost;btn.disabled=!owned&&save.coins<cost;btn.onclick=()=>{if(owned){save.equipped=i;persist();renderShop();return}if(save.coins<cost)return;save.coins-=cost;save.purchases++;save.owned.push(i);save.equipped=i;persist();renderShop();$('message').textContent='تم شراء '+rocketName(i)+'!'};tile.append(icon,title,desc,btn);grid.append(tile)}}
+function renderChallenges(){let c=save.challenge;let tasks=[['اجمع 25 نجمة',c.stars,25],['تفادَ أو اصطدم بـ 10 عوائق',c.rocks,10],['ابدأ 3 جولات',c.runs,3]];$('challengeList').innerHTML=tasks.map(t=>'<div class="tile" style="margin:7px 0;text-align:right"><strong>'+t[0]+'</strong><small>'+Math.min(t[1],t[2])+' / '+t[2]+'</small><div style="height:8px;background:#ffffff25;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,t[1]/t[2]*100)+'%;background:#ffd45a"></div></div></div>').join('')}
+function cloudsInit(){clouds=[];for(let i=0;i<14;i++)clouds.push({x:Math.random()*800,y:Math.random()*1000,s:.6+Math.random()*1.5})}
+function drawCloud(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='rgba(255,255,255,.82)';ctx.shadowColor='#fff';ctx.shadowBlur=10;ctx.beginPath();ctx.arc(-32,5,25,0,Math.PI*2);ctx.arc(-5,-10,34,0,Math.PI*2);ctx.arc(27,4,25,0,Math.PI*2);ctx.arc(0,13,37,0,Math.PI*2);ctx.fill();ctx.restore()}
+function drawRocket(){let i=save.equipped,col=palettes[i%12];ctx.save();ctx.translate(playerX,850);ctx.fillStyle='rgba(255,170,40,.85)';ctx.beginPath();ctx.moveTo(-13,35);ctx.lineTo(-5,75+Math.random()*13);ctx.lineTo(0,49);ctx.lineTo(6,75+Math.random()*13);ctx.lineTo(14,35);ctx.fill();ctx.fillStyle=col;ctx.strokeStyle='#15233a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,-58);ctx.quadraticCurveTo(34,-24,23,32);ctx.lineTo(14,43);ctx.lineTo(-14,43);ctx.lineTo(-23,32);ctx.quadraticCurveTo(-34,-24,0,-58);ctx.fill();ctx.stroke();ctx.fillStyle='#263c58';ctx.beginPath();ctx.arc(0,-15,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9be8ff';ctx.beginPath();ctx.arc(0,-15,8,0,Math.PI*2);ctx.fill();ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-20,20);ctx.lineTo(-39,44);ctx.lineTo(-15,37);ctx.fill();ctx.beginPath();ctx.moveTo(20,20);ctx.lineTo(39,44);ctx.lineTo(15,37);ctx.fill();ctx.restore()}
+function draw(){let g=ctx.createLinearGradient(0,0,0,1000);g.addColorStop(0,'#70bce9');g.addColorStop(.6,'#b5e0f4');g.addColorStop(1,'#e1f3ff');ctx.fillStyle=g;ctx.fillRect(0,0,800,1000);clouds.forEach(cl=>drawCloud(cl.x,cl.y,cl.s));ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(0,0,800,1000);drawRocket();objects.forEach(o=>{ctx.font=(o.type==='rock'?58:50)+'px system-ui';ctx.textAlign='center';ctx.fillText(o.type==='star'?'⭐':o.type==='rock'?'🪨':o.type==='x10'?'🌟':'❤️',o.x,o.y)});if(turboTicks>0){ctx.fillStyle='#ff9b27';ctx.font='bold 30px system-ui';ctx.fillText('TURBO!',400,770)}}
+function spawn(){let r=Math.random(),type=r<.47?'star':r<.78?'rock':r<.9?'x10':'heart';if(type==='heart'&&lives===3)type='star';objects.push({x:35+Math.random()*730,y:-60,type,v:3+Math.random()*2+level*.25})}
+function finish(title){active=false;save.challenge.runs++;persist();ui();$('resultTitle').textContent=title;$('resultText').textContent='جمعت '+score+' نجمة وربحت '+score+' عملة في هذه الجولة.';renderChallenges();showPanel('resultPanel')}
+function start(){score=0;lives=3;level=1;frame=0;objects=[];playerX=400;timeLeft=60;turboAvailable=save.equipped===0;turboTicks=0;spawnAt=0;lastTime=performance.now();active=true;paused=false;cloudsInit();hideOverlay();$('pauseBtn').textContent='Ⅱ إيقاف';$('turboBtn').disabled=!turboAvailable;$('turboBtn').textContent=turboAvailable?'⚡ تيربو (مرة واحدة)':'🔒 التيربو مقفل';save.challenge.runs++;persist();ui();$('message').textContent=mode==='time'?'لديك 60 ثانية!':mode==='survival'?'وضع البقاء: حاول الصمود!':'اجمع النجوم وتجنب الصخور!';requestAnimationFrame(loop)}
+function loop(now){if(!active||paused)return;let dt=Math.min(40,now-lastTime);lastTime=now;frame++;if(mode==='time'){timeLeft-=dt/1000;if(timeLeft<=0){finish('انتهى الوقت!');return}}
+ if(frame-spawnAt>Math.max(24,62-level*2)){spawn();spawnAt=frame}
+ let move=8+(Math.floor(save.equipped/12)*.3);if(turboTicks>0)move*=1.85;if(keys.left||keys.ArrowLeft||keys.a)playerX-=move;if(keys.right||keys.ArrowRight||keys.d)playerX+=move;if(turboTicks>0)turboTicks--;playerX=Math.max(45,Math.min(755,playerX));
+ clouds.forEach(cl=>{cl.y+=cl.s*.65;if(cl.y>1050){cl.y=-60;cl.x=Math.random()*800}});
+ for(let j=objects.length-1;j>=0;j--){let o=objects[j];o.y+=o.v;if(o.y>815&&o.y<925&&Math.abs(o.x-playerX)<60){objects.splice(j,1);if(o.type==='star'){score++;save.coins++;save.challenge.stars++}else if(o.type==='x10'){score+=10;save.coins+=10;save.challenge.stars+=10;$('message').textContent='نجمة ذهبية ×10! +10 عملات 🌟'}else if(o.type==='heart'){lives=Math.min(3,lives+1);$('message').textContent='قلب إضافي ❤️'}else{lives--;save.challenge.rocks++;$('message').textContent='اصطدمت بعائق! خسرت قلباً ❤️';if(lives<=0){persist();finish('نفدت الأرواح!');return}}if(score>0&&score%10===0)level=Math.floor(score/10)+1;persist();ui();continue}if(o.y>1060)objects.splice(j,1)}
+ draw();if(mode==='time')$('message').textContent='⏱️ الوقت المتبقي: '+Math.ceil(timeLeft)+' ثانية';requestAnimationFrame(loop)}
+function pause(){if(!active)return;paused=!paused;$('pauseBtn').textContent=paused?'▶ متابعة':'Ⅱ إيقاف';$('message').textContent=paused?'اللعبة متوقفة مؤقتاً':'واصل التحدي!';if(!paused){lastTime=performance.now();requestAnimationFrame(loop)}}
+function turbo(){if(!active||paused||!turboAvailable)return;turboAvailable=false;turboTicks=150;$('turboBtn').disabled=true;$('turboBtn').textContent='🔒 استُخدم التيربو';$('message').textContent='🔥 تيربو! سرعة مضاعفة لفترة قصيرة.'}
+function bindHold(id,key){let b=$(id);const release=()=>{keys[key]=false};b.addEventListener('pointerdown',e=>{e.preventDefault();if(!active||paused)return;keys[key]=true;try{b.setPointerCapture(e.pointerId)}catch(_){} });['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(ev=>b.addEventListener(ev,release));b.addEventListener('click',e=>{e.preventDefault();if(!active||paused)return;keys[key]=true;setTimeout(release,120)})}
+bindHold('leftBtn','left');bindHold('rightBtn','right');window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key==='Escape')pause()});window.addEventListener('keyup',e=>keys[e.key]=false);
+$('startBtn').addEventListener('click',start);
+$('pauseBtn').addEventListener('click',pause);$('turboBtn').addEventListener('click',turbo);
+$('pauseBtn').addEventListener('pointerup',e=>e.stopPropagation());
+$('turboBtn').addEventListener('pointerup',e=>e.stopPropagation());
+$('shopBtn').onclick=()=>{renderShop();showPanel('shopPanel')};$('shopBack').onclick=()=>showPanel('home');
+$('modesBtn').onclick=()=>showPanel('modePanel');$('modeBack').onclick=()=>showPanel('home');
+$('challengeBtn').onclick=()=>{renderChallenges();showPanel('challengePanel')};$('challengeBack').onclick=()=>showPanel('home');
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;start()});
+$('againBtn').onclick=start;$('resultShop').onclick=()=>{renderShop();showPanel('shopPanel')};$('resultHome').onclick=()=>showPanel('home');
+cloudsInit();draw();ui();showPanel('home');
+})();
+</script>
+</body></html>
